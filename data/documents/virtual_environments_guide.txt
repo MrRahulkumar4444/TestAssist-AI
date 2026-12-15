@@ -1,0 +1,52 @@
+Python Virtual Environments (venv) Troubleshooting Guide
+=========================================================
+
+Why Use Virtual Environments?
+A Python virtual environment (venv) creates an isolated directory containing its own Python interpreter and site-packages folder. This prevents dependency conflicts between projects.
+
+Creating and Activating a Virtual Environment
+
+1. Create a virtual environment named .venv in your project root:
+   python -m venv .venv
+
+2. Activate on Windows (PowerShell):
+   .\.venv\Scripts\Activate.ps1
+
+3. Activate on Windows (Command Prompt / cmd.exe):
+   .venv\Scripts\activate.bat
+
+4. Activate on macOS / Linux (bash/zsh):
+   source .venv/bin/activate
+
+5. Verify activation:
+   - Windows PowerShell: Get-Command python
+   - Linux/macOS: which python
+   The path should point inside .venv rather than the global Python installation.
+
+Resolving Common Virtual Environment Issues
+
+Issue 1: PowerShell ExecutionPolicy Error
+Error message:
+"Activate.ps1 cannot be loaded because running scripts is disabled on this system."
+Resolution:
+Run the following command for the current user (no admin rights required):
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+Alternatively, bypass activation completely by invoking the venv Python executable directly:
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+Issue 2: Packages Installed in venv Are Still Not Found
+Cause:
+Your terminal or IDE (such as VS Code) is still pointing to the global Python interpreter, or the virtual environment was moved/renamed after creation.
+Resolution:
+- Do not move or rename a venv folder after creating it, because activation scripts hardcode the original path. Recreate it with python -m venv .venv instead.
+- In VS Code, open the Command Palette (Ctrl+Shift+P), select "Python: Select Interpreter", and choose the interpreter inside .venv.
+- Always run pip via "python -m pip" after activating .venv so pip does not install into the global environment.
+
+Issue 3: "No module named venv" on Debian/Ubuntu Linux
+Cause:
+Ubuntu/Debian splits venv into a separate OS package.
+Resolution:
+Install it with: sudo apt update && sudo apt install python3-venv
+
+Deactivating a Virtual Environment
+Run the command `deactivate` in any activated shell to return to the global Python environment.

@@ -1,0 +1,62 @@
+[
+  {
+    "query": "How do I install Python packages using pip?",
+    "expected_docs": ["pip_and_packaging_guide.md"],
+    "expected_keywords": ["python -m pip install", "requirements.txt", "PyPI"],
+    "should_abstain": false
+  },
+  {
+    "query": "What causes ModuleNotFoundError in Python?",
+    "expected_docs": ["python_exceptions_debugging.md"],
+    "expected_keywords": ["sys.path", "virtual environment", "pip install"],
+    "should_abstain": false
+  },
+  {
+    "query": "How can I resolve a Python virtual environment Activation ExecutionPolicy issue?",
+    "expected_docs": ["virtual_environments_guide.txt"],
+    "expected_keywords": ["Set-ExecutionPolicy", "RemoteSigned", "Activate.ps1"],
+    "should_abstain": false
+  },
+  {
+    "query": "Explain Python decorators with an example.",
+    "expected_docs": ["python_decorators_and_functions.md"],
+    "expected_keywords": ["functools.wraps", "wrapper", "callable"],
+    "should_abstain": false
+  },
+  {
+    "query": "Why am I getting an IndexError in Python?",
+    "expected_docs": ["python_exceptions_debugging.md"],
+    "expected_keywords": ["list", "range", "len"],
+    "should_abstain": false
+  },
+  {
+    "query": "How do I fix PermissionError when running pip install?",
+    "expected_docs": ["pip_and_packaging_guide.md"],
+    "expected_keywords": ["--user", "virtual environment", "PermissionError"],
+    "should_abstain": false
+  },
+  {
+    "query": "How do I configure FastAPI CORS middleware and Uvicorn startup?",
+    "expected_docs": ["fastapi_and_api_troubleshooting.docx"],
+    "expected_keywords": ["CORSMiddleware", "uvicorn", "FastAPI"],
+    "should_abstain": false
+  },
+  {
+    "query": "How do I debug Python code using pdb breakpoints?",
+    "expected_docs": ["python_debugging_cheatsheet.pdf"],
+    "expected_keywords": ["breakpoint", "pdb", "traceback"],
+    "should_abstain": false
+  },
+  {
+    "query": "What is the recipe for baking chocolate chip cookies?",
+    "expected_docs": [],
+    "expected_keywords": [],
+    "should_abstain": true
+  },
+  {
+    "query": "How do I configure BGP routing on a Cisco Catalyst 9300 switch?",
+    "expected_docs": [],
+    "expected_keywords": [],
+    "should_abstain": true
+  }
+]
